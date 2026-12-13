@@ -1,0 +1,25 @@
+<!DOCTYPE html><html lang="vi"><head><meta charset="utf-8"><title>StudentDocs - Tài liệu mẫu (Live Demo)</title><style>
+@page{size:A4;margin:22mm}body{font-family:Segoe UI,Arial,sans-serif;color:#0f172a;font-size:12pt;line-height:1.55}
+.tag{display:inline-block;background:#e0edff;color:#0d6efd;font-weight:700;font-size:9pt;padding:3px 10px;border-radius:99px}
+h1{font-size:22pt;margin:14px 0 4px}h2{font-size:14pt;color:#0d6efd;margin-top:22px;border-bottom:2px solid #e2e8f0;padding-bottom:4px}
+.muted{color:#64748b;font-size:10pt}code,pre{font-family:Consolas,monospace;background:#f1f5f9;border-radius:6px}pre{padding:10px 12px;font-size:9.5pt}
+.box{border:1px dashed #94a3b8;border-radius:10px;padding:10px 14px;background:#f8fafc;margin-top:26px;font-size:10pt}
+</style></head><body>
+<span class="tag">STUDENTDOCS · TÀI LIỆU MẪU</span>
+<h1>Lập trình di động với Flutter</h1>
+<div class="muted">Chương 4 · Quản lý trạng thái và gọi REST API</div>
+<h2>1. Widget và State</h2>
+<p>Trong Flutter, mọi thành phần giao diện đều là <b>Widget</b>. <i>StatelessWidget</i> dùng cho phần giao diện không thay đổi, còn <i>StatefulWidget</i> giữ một đối tượng <code>State</code> và gọi <code>setState()</code> để vẽ lại khi dữ liệu thay đổi.</p>
+<h2>2. Gọi REST API</h2>
+<p>Ứng dụng gửi Firebase ID token trong header <code>Authorization</code> để backend Node.js xác thực người dùng:</p>
+<pre>final res = await http.get(
+  Uri.parse('$apiBaseUrl/social/documents/search?q=flutter'),
+  headers: {'Authorization': 'Bearer $idToken'},
+);
+final items = jsonDecode(res.body)['items'] as List;</pre>
+<h2>3. Lưu offline với SQLite</h2>
+<p>Tài liệu đã tải được lưu vào bộ nhớ máy và ghi chỉ mục vào bảng SQLite (<code>sqflite</code>), giúp sinh viên đọc lại khi không có mạng.</p>
+<h2>4. Bài tập</h2>
+<ol><li>Tạo màn hình danh sách tài liệu có ô tìm kiếm.</li><li>Thêm nút lưu tài liệu vào danh sách yêu thích.</li><li>Hiển thị thông báo khi mất kết nối mạng.</li></ol>
+<div class="box">📄 Đây là file PDF minh họa của <b>bản Live Demo</b>. Trong ứng dụng thật, đây là tài liệu do sinh viên tải lên và được xem trực tiếp bằng Syncfusion PDF Viewer.</div>
+</body></html>

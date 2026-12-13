@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0A3D86">
+  <title>EduShare - Student Docs | Mobile App Live Demo</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📚</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,400..600,0..1,0&display=block" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="stage">
+    <aside class="intro">
+      <span class="badge"><span class="ms" style="font-size:16px">science</span> LIVE DEMO · DỮ LIỆU MẪU</span>
+      <h1>EduShare – Student Docs<br>Mobile App</h1>
+      <p>Bản demo chạy trên trình duyệt, mô phỏng ứng dụng <b>Flutter (Android)</b> giúp sinh viên chia sẻ và học tập bằng tài liệu của trường.</p>
+      <ul>
+        <li>Đăng nhập bằng email trường hoặc vân tay / Face ID</li>
+        <li>Tìm kiếm, lọc theo trường, môn học, loại tài liệu</li>
+        <li>Đọc PDF, tải về đọc offline, lưu tài liệu</li>
+        <li>Bình luận, đánh giá sao, báo cáo vi phạm</li>
+        <li>Đăng tài liệu chờ kiểm duyệt, thông báo, góp ý</li>
+      </ul>
+      <div class="links">
+        <a class="btn-link primary" href="../admin/"><span class="ms">dashboard</span> Web Admin demo</a>
+        <a class="btn-link" href="../"><span class="ms">arrow_back</span> Trang demo</a>
+        <button class="btn-link" type="button" id="resetDemo"><span class="ms">restart_alt</span> Đặt lại dữ liệu</button>
+      </div>
+      <p class="note">Dữ liệu được ghi lại từ backend thật (Node.js + SQL Server) và chỉ lưu trên trình duyệt của bạn. Ứng dụng thật chạy trên điện thoại Android.</p>
+    </aside>
+
+    <div class="phone">
+      <div class="screen">
+        <div class="statusbar" id="statusbar">
+          <span id="clock">9:41</span>
+          <span class="icons"><span class="ms fill">signal_cellular_alt</span><span class="ms fill">wifi</span><span class="ms fill">battery_full</span></span>
+        </div>
+        <div id="app"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

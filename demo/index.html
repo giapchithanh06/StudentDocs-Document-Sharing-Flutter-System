@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0A3D86">
+  <title>StudentDocs - Live Demo</title>
+  <meta name="description" content="Live demo of StudentDocs: a Flutter mobile app for students to share documents, with a ReactJS admin dashboard.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📚</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,400..600,0..1,0&display=block" rel="stylesheet">
+  <style>
+    :root { --primary: #0B57B7; --primary-dark: #0A3D86; --soft: #E3EEFC; --text: #0F1B2D; --text-2: #5B6B80; --border: #DCE6F3; }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: 'Be Vietnam Pro', 'Segoe UI', system-ui, sans-serif; color: var(--text); background: #F3F7FC; min-height: 100vh; }
+    .ms { font-family: 'Material Symbols Rounded'; font-size: 24px; line-height: 1; font-variation-settings: 'FILL' 1; vertical-align: middle; }
+    header { background: linear-gradient(135deg, #0A3D86, #1565C0); color: #fff; padding: 56px 24px 110px; text-align: center; position: relative; overflow: hidden; }
+    header::before, header::after { content: ''; position: absolute; border-radius: 50%; background: rgba(255,255,255,.06); }
+    header::before { width: 420px; height: 420px; left: -140px; top: -160px; }
+    header::after { width: 300px; height: 300px; right: -90px; bottom: -150px; }
+    .logo { width: 72px; height: 72px; border-radius: 22px; background: #fff; color: var(--primary); display: inline-grid; place-items: center; }
+    .logo .ms { font-size: 42px; }
+    .pill { display: inline-block; font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 1px; background: rgba(255,255,255,.15); padding: 6px 14px; border-radius: 99px; margin-top: 18px; }
+    h1 { font-size: clamp(30px, 5vw, 44px); margin: 14px 0 10px; }
+    header p { max-width: 640px; margin: 0 auto; opacity: .88; line-height: 1.6; }
+    main { max-width: 980px; margin: -70px auto 0; padding: 0 20px 48px; position: relative; }
+    .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; }
+    .card { background: #fff; border-radius: 22px; padding: 26px; box-shadow: 0 14px 40px rgba(11,87,183,.12); display: flex; flex-direction: column; text-decoration: none; color: inherit; transition: transform .2s, box-shadow .2s; border: 1px solid transparent; }
+    .card:hover { transform: translateY(-4px); box-shadow: 0 20px 50px rgba(11,87,183,.18); border-color: var(--border); }
+    .card .icon { width: 56px; height: 56px; border-radius: 16px; display: grid; place-items: center; background: var(--soft); color: var(--primary); }
+    .card .icon .ms { font-size: 30px; }
+    .card.admin .icon { background: #EDE9FE; color: #6D28D9; }
+    .card .tag { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--text-2); letter-spacing: .8px; margin-top: 18px; }
+    .card h2 { margin: 6px 0 8px; font-size: 22px; }
+    .card p { margin: 0 0 16px; color: var(--text-2); line-height: 1.6; font-size: 14.5px; }
+    .card ul { margin: 0 0 22px; padding-left: 18px; color: var(--text-2); line-height: 1.8; font-size: 14px; flex: 1; }
+    .card .go { display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 48px; border-radius: 14px; background: var(--primary); color: #fff; font-weight: 700; }
+    .card.admin .go { background: #6D28D9; }
+    .card .acc { font-size: 12.5px; color: var(--text-2); margin-top: 12px; text-align: center; }
+    .card code { font-family: 'JetBrains Mono', monospace; background: #F1F5F9; padding: 1px 6px; border-radius: 6px; font-size: 12px; }
+    .stack { margin-top: 28px; background: #fff; border-radius: 22px; padding: 22px 26px; box-shadow: 0 8px 24px rgba(11,87,183,.06); }
+    .stack h3 { margin: 0 0 12px; font-size: 15px; display: flex; align-items: center; gap: 8px; }
+    .badges { display: flex; flex-wrap: wrap; gap: 8px; }
+    .badges span { font-size: 13px; padding: 6px 12px; border-radius: 10px; background: #F1F5F9; color: #334155; font-weight: 600; }
+    .note { margin-top: 18px; font-size: 13px; color: var(--text-2); line-height: 1.6; text-align: center; }
+    .note a { color: var(--primary); font-weight: 600; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo"><span class="ms">menu_book</span></div>
+    <div><span class="pill">LIVE DEMO · SAMPLE DATA</span></div>
+    <h1>StudentDocs</h1>
+    <p>Ứng dụng di động (Flutter) giúp sinh viên chia sẻ và học tập bằng tài liệu của trường: giáo trình, slide, đề thi, đồ án. Kèm trang quản trị ReactJS cho Admin và Moderator.</p>
+  </header>
+
+  <main>
+    <div class="cards">
+      <a class="card" href="mobile/">
+        <div class="icon"><span class="ms">smartphone</span></div>
+        <div class="tag">STUDENT · FLUTTER MOBILE APP</div>
+        <h2>📱 Mobile App</h2>
+        <p>Ứng dụng chính dành cho sinh viên, mô phỏng trong khung điện thoại.</p>
+        <ul>
+          <li>Đăng nhập email trường, vân tay / Face ID</li>
+          <li>Tìm kiếm & lọc tài liệu, đọc PDF</li>
+          <li>Tải về đọc offline, lưu tài liệu</li>
+          <li>Bình luận, đánh giá sao, báo cáo vi phạm</li>
+          <li>Đăng tài liệu chờ duyệt, thông báo, góp ý</li>
+        </ul>
+        <span class="go"><span class="ms">play_arrow</span> Mở Mobile App</span>
+        <div class="acc">Tài khoản mẫu đã điền sẵn, chỉ cần bấm Đăng nhập</div>
+      </a>
+
+      <a class="card admin" href="admin/">
+        <div class="icon"><span class="ms">admin_panel_settings</span></div>
+        <div class="tag">ADMIN · MODERATOR · REACTJS</div>
+        <h2>🖥️ Web Admin</h2>
+        <p>Trang quản trị thật của dự án (ReactJS), chạy với dữ liệu mẫu thay cho backend.</p>
+        <ul>
+          <li>Dashboard thống kê người dùng, tài liệu, lượt tải</li>
+          <li>Kiểm duyệt tài liệu (xem trước PDF, duyệt / từ chối)</li>
+          <li>Xử lý báo cáo vi phạm, góp ý sinh viên</li>
+          <li>Quản lý người dùng, trường, khoa, danh mục</li>
+          <li>Gửi thông báo hệ thống, nhật ký kiểm toán</li>
+        </ul>
+        <span class="go"><span class="ms">play_arrow</span> Mở Web Admin</span>
+        <div class="acc">Vào thẳng bằng tài khoản Admin · thử <code>moderator@huit.edu.vn</code> để xem quyền Moderator</div>
+      </a>
+    </div>
+
+    <section class="stack">
+      <h3><span class="ms" style="color:var(--primary)">layers</span> Công nghệ của dự án</h3>
+      <div class="badges">
+        <span>Flutter</span><span>Dart</span><span>Firebase Auth</span><span>SQLite (sqflite)</span><span>Syncfusion PDF Viewer</span>
+        <span>Node.js</span><span>Express 5</span><span>SQL Server</span><span>ReactJS 19</span><span>Vite</span>
+      </div>
+    </section>
+
+    <p class="note">
+      Đây là bản demo chạy hoàn toàn trên trình duyệt: dữ liệu được ghi lại từ backend thật và mọi thao tác chỉ lưu trên máy bạn.<br>
+      Ứng dụng thật chạy trên <b>điện thoại Android</b> · <a href="https://github.com/giapchithanh06/StudentDocs-Document-Sharing-Flutter-System">Xem mã nguồn trên GitHub</a>
+    </p>
+  </main>
+</body>
+</html>
